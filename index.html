@@ -1,107 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101c35">
-<title>AUSA League | Official</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071426">
+<title>AUSA League | Campus Football</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#101c35;--blue:#173c70;--gold:#e6b84b;--muted:#69758a}
-body{font-family:Arial,sans-serif;background:#f3f5f9;color:#14213d}
-header{background:var(--navy);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
-.hero{background:linear-gradient(120deg,#101c35,#173c70);color:white;padding:52px 6%}
-.hero small{color:var(--gold);font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(32px,6vw,55px);margin:15px 0;line-height:1.08}
-.hero p{color:#d4deed;max-width:590px;line-height:1.65}
-.wrap{max-width:1180px;margin:auto;padding:26px 6% 48px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
-.section-title h2{font-size:22px}
-.tag{background:#fff3d2;color:#755515;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold}
-.panel{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 15px #1020400d;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:360px}
-th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #edf0f5;white-space:nowrap}
-th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
-td{font-size:14px}
-tbody tr:last-child td{border-bottom:0}
-.rank{font-weight:800;color:var(--blue)}
-.club,.player{font-weight:700}
-.points{font-weight:900;color:var(--blue)}
-.team{color:var(--muted);font-size:12px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5}
-footer{background:var(--navy);color:#bdc9dc;padding:25px 6%;text-align:center;font-size:13px}
-footer strong{color:white}
-@media(max-width:700px){.two-col{grid-template-columns:1fr}.hero{padding:40px 6%}header{align-items:flex-start;flex-direction:column}.wrap{padding-top:16px}}
+:root{--bg:#071426;--panel:#10233d;--panel2:#142c4c;--gold:#f4c45e;--blue:#3d8bfd;--ink:#f5f7fb;--muted:#a9b8cc;--line:#29415f;--green:#48c78e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f5fa;color:#13243b;font-family:Inter,Arial,sans-serif}a{text-decoration:none;color:inherit}
+.top{background:#061225;color:white;border-bottom:1px solid #20334d;position:sticky;top:0;z-index:20}.topin{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:1000;font-size:23px;letter-spacing:1px}.brand b{color:var(--gold)}nav{display:flex;gap:19px;flex-wrap:wrap}nav a{font-size:13px;color:#d9e2ef;font-weight:700}nav a:hover{color:var(--gold)}.adminlink{border:1px solid #60728b;border-radius:8px;padding:9px 12px;color:white;font-weight:800;font-size:12px;background:transparent}
+.hero{background:radial-gradient(circle at 85% 20%,#214a7a 0,transparent 36%),linear-gradient(120deg,#071426,#102d50);color:white;padding:65px 22px 55px}.heroIn{max-width:1156px;margin:auto}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:17px 0;letter-spacing:-2px;max-width:800px}.hero p{color:#c6d3e4;max-width:610px;line-height:1.7}.herofoot{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.pill{border-radius:8px;padding:11px 16px;font-weight:900;font-size:12px}.gold{background:var(--gold);color:#15243a}.outline{border:1px solid #6b819e;color:white}
+main{max-width:1156px;margin:auto;padding:25px 22px 60px}.section{margin:30px 0}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.heading h2{margin:0;font-size:25px;letter-spacing:-.5px}.sub{color:#75849a;font-size:12px;margin-top:6px}.label{background:#fff0c9;color:#775719;border-radius:20px;padding:7px 11px;font-size:10px;font-weight:900;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}.card{background:white;border:1px solid #e5eaf1;border-radius:15px;padding:18px;box-shadow:0 8px 28px #10213c0a;overflow:auto}.card.dark{background:var(--bg);color:white;border-color:#19304c}.matchhero{background:linear-gradient(120deg,#10233d,#1a416b);color:white;border-radius:15px;padding:22px}.matchtop{display:flex;justify-content:space-between;color:#d3deec;font-size:11px;font-weight:900;letter-spacing:1px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:12px;padding:25px 0 12px}.teams strong{font-size:clamp(16px,3vw,23px)}.vs{color:var(--gold);font-weight:1000}.tbc{font-size:27px;font-weight:1000;color:var(--gold)}.matchbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#c4d2e3;font-size:11px;border-top:1px solid #ffffff22;padding-top:13px}
+table{width:100%;border-collapse:collapse;min-width:340px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e9edf3;font-size:13px}th{color:#7c899b;text-transform:uppercase;font-size:10px;letter-spacing:.8px}tbody tr:last-child td{border:0}.pos{color:#1c4c83;font-weight:1000}.clubname,.playername{font-weight:800}.points{font-weight:1000;color:#194d82}.two{display:grid;grid-template-columns:1fr 1fr;gap:17px}.muted{color:#78869a;font-size:12px;line-height:1.5}.empty{padding:22px;text-align:center;color:#8795a9;font-size:13px}.transfer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e9edf3}.transfer:last-child{border:0}.transfer strong{display:block;font-size:14px}.transfer small{color:#8290a3}.status{font-size:10px;font-weight:900;border-radius:20px;padding:6px 9px;background:#e7f7ef;color:#16744b;white-space:nowrap}.status.pending{background:#fff2d4;color:#815b12}.newsitem{padding:12px 0;border-bottom:1px solid #e9edf3}.newsitem:last-child{border:0}.newsitem strong{font-size:14px}.newsitem p{font-size:12px;color:#78869a;line-height:1.5;margin:6px 0}
+footer{background:#061225;color:#b9c8dc;padding:30px 22px;text-align:center;font-size:12px}footer strong{color:white}
+#adminModal{display:none;position:fixed;inset:0;background:#030b17df;z-index:60;overflow:auto;padding:25px 14px}#adminModal.show{display:block}.adminbox{max-width:950px;margin:20px auto;background:#f4f6fa;border-radius:17px;padding:22px}.adminhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.adminhead h2{margin:0}.close{border:0;background:#e3e8ef;border-radius:8px;padding:9px 12px;font-weight:900}.login{max-width:400px;margin:35px auto;background:white;padding:24px;border-radius:13px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid #ccd5e1;border-radius:8px;background:white;padding:9px 12px;font-weight:800;font-size:12px}.tab.active{background:#10233d;color:white}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:11px;font-weight:900;color:#65748a;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d4dce7;border-radius:8px;font:inherit;background:white}.field.full{grid-column:1/-1}.action{border:0;border-radius:8px;background:#102b4b;color:white;padding:12px 16px;font-weight:900;cursor:pointer}.action:disabled{opacity:.5}.msg{font-size:12px;margin:12px 0;color:#176b48}.adminnote{background:#fff4d7;border:1px solid #f0d78e;border-radius:9px;padding:12px;font-size:12px;line-height:1.5;color:#6c531d;margin:15px 0}
+@media(max-width:760px){.topin{align-items:flex-start;flex-direction:column}nav{gap:13px}.grid,.two{grid-template-columns:1fr}.hero{padding:48px 20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h2{font-size:21px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">AUSA <span>LEAGUE</span></div>
- <nav><a href="#standings">Standings</a><a href="#goals">Goalscorers</a><a href="#assists">Assists</a></nav>
-</header>
-<section class="hero">
- <small>ADELEKE UNIVERSITY FOOTBALL</small>
- <h1>THE HOME OF<br>CAMPUS FOOTBALL.</h1>
- <p>Official AUSA League updates, club standings and player statistics. Follow the competition and celebrate the players making an impact.</p>
-</section>
-<main class="wrap">
- <section id="standings">
-  <div class="section-title"><h2>League standings</h2><span class="tag">MATCHDAY 5</span></div>
-  <div class="panel"><table>
-   <thead><tr><th>Pos</th><th>Club</th><th>Pts</th></tr></thead>
-   <tbody>
-    <tr><td class="rank">1</td><td class="club">Manchester United</td><td class="points">11</td></tr>
-    <tr><td class="rank">2</td><td class="club">Inter Milan</td><td class="points">8</td></tr>
-    <tr><td class="rank">3</td><td class="club">Paris Saint-Germain</td><td class="points">8</td></tr>
-    <tr><td class="rank">4</td><td class="club">Borussia Dortmund</td><td class="points">8</td></tr>
-    <tr><td class="rank">5</td><td class="club">Sporting SP</td><td class="points">4</td></tr>
-    <tr><td class="rank">6</td><td class="club">Galatasaray</td><td class="points">1</td></tr>
-   </tbody>
-  </table><p class="note">Standings reflect the Matchday 5 points supplied for this update.</p></div>
- </section>
- <div class="two-col">
-  <section id="goals">
-   <div class="section-title"><h2>Top goalscorers</h2></div>
-   <div class="panel"><table>
-    <thead><tr><th>Player</th><th>Club</th><th>Goals</th></tr></thead>
-    <tbody>
-     <tr><td class="player">Bamsam</td><td class="team">PSG</td><td class="points">3</td></tr>
-     <tr><td class="player">Brown</td><td class="team">Dortmund</td><td class="points">3</td></tr>
-     <tr><td class="player">Sparko</td><td class="team">Man United</td><td class="points">2</td></tr>
-     <tr><td class="player">Lewy</td><td class="team">Inter Milan</td><td class="points">2</td></tr>
-     <tr><td class="player">Shaddy</td><td class="team">Man United</td><td class="points">1</td></tr>
-     <tr><td class="player">Deolu</td><td class="team">Man United</td><td class="points">1</td></tr>
-     <tr><td class="player">Big 4</td><td class="team">Sporting SP</td><td class="points">1</td></tr>
-     <tr><td class="player">Olise</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
-     <tr><td class="player">Damzy</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
-     <tr><td class="player">Frasty</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
-    </tbody>
-   </table></div>
-  </section>
-  <section id="assists">
-   <div class="section-title"><h2>Top assists</h2></div>
-   <div class="panel"><table>
-    <thead><tr><th>Pos</th><th>Club</th><th>Player</th><th>Ast</th></tr></thead>
-    <tbody>
-     <tr><td class="rank">1</td><td class="team">Inter Milan</td><td class="player">Adigun</td><td class="points">3</td></tr>
-     <tr><td class="rank">2</td><td class="team">Man United</td><td class="player">Sparko</td><td class="points">2</td></tr>
-     <tr><td class="rank">3</td><td class="team">Man United</td><td class="player">Emmanuel</td><td class="points">2</td></tr>
-     <tr><td class="rank">4</td><td class="team">Paris St' Germain</td><td class="player">Tofunmi</td><td class="points">2</td></tr>
-     <tr><td class="rank">5</td><td class="team">Paris St' Germain</td><td class="player">JJ</td><td class="points">1</td></tr>
-     <tr><td class="rank">6</td><td class="team">Man United</td><td class="player">Ajayi</td><td class="points">1</td></tr>
-     <tr><td class="rank">7</td><td class="team">Inter Milan</td><td class="player">Lewy</td><td class="points">1</td></tr>
-     <tr><td class="rank">8</td><td class="team">Man United</td><td class="player">Bolu</td><td class="points">1</td></tr>
-     <tr><td class="rank">9</td><td class="team">Inter Milan</td><td class="player">Fikayo</td><td class="points">1</td></tr>
-     <tr><td class="rank">10</td><td class="team">Sporting SP</td><td class="player">Estavao</td><td class="points">1</td></tr>
-    </tbody>
-   </table></div>
-  </section>
- </div>
-</main>
-<footer><p><strong>AUSA LEAGUE</strong></p><p>Adeleke University • Official League Website</p><p style="margin-top:8px">Built for the love of campus football.</p></footer>
-</body>
-</html>
+<header class="top"><div class="topin"><a class="brand" href="#">AUSA <b>LEAGUE</b></a><nav><a href="#fixtures">MATCH CENTRE</a><a href="#standings">TABLE</a><a href="#transfers">TRANSFERS</a><a href="#players">PLAYERS</a><a href="#news">NEWS</a></nav><button class="adminlink" onclick="openAdmin()">ADMIN LOGIN ↗</button></div></header>
+<section class="hero"><div class="heroIn"><div class="eyebrow">ADELEKE UNIVERSITY • FOOTBALL COMPETITION</div><h1>THIS IS WHERE<br>CAMPUS FOOTBALL LIVES.</h1><p>Follow every matchday, track the race for the title, discover rising stars and keep up with every transfer in the AUSA League.</p><div class="herofoot"><a class="pill gold" href="#fixtures">VIEW MATCH CENTRE</a><a class="pill outline" href="#transfers">TRANSFER CENTRE</a></div></div></section>
+<main>
+<section id="fixtures" class="section"><div class="heading"><div><h2>Match Centre</h2><div class="sub">Upcoming fixtures and latest scorelines</div></div><span class="label">FIXTURES & RESULTS</span></div><div class="grid"><div class="matchhero"><div class="matchtop"><span>NEXT MATCH</span><span id="nextRound">MATCHDAY TBC</span></div><div class="teams"><strong id="homeTeam">HOME CLUB</strong><div class="vs">VS</div><strong id="awayTeam">AWAY CLUB</strong></div><div style="text-align:center"><div class="tbc" id="nextScore">TBC</div><div style="font-size:10px;color:#c4d2e3;margin-top:4px">Kick-off / score to be confirmed</div></div><div class="matchbottom"><span id="nextDate">Date: TBC</span><span id="nextVenue">Venue: TBC</span></div></div><div class="card"><div class="heading"><h2 style="font-size:18px">Latest results</h2></div><div id="resultsList" class="empty">No results published yet. Check back for updates.</div></div></div><div class="card" style="margin-top:16px"><div class="heading"><h2 style="font-size:18px">Upcoming fixtures</h2><span class="sub">Official schedule</span></div><div id="fixtureList" class="empty">Fixtures will appear here when the league publishes them.</div></div></section>
+<section id="standings" class="section"><div class="heading"><div><h2>League Table</h2><div class="sub">The race for the AUSA League title</div></div><span class="label">MATCHDAY 5</span></div><div class="card"><table><thead><tr><th>Pos</th><th>Club</th><th>Pts</th></tr></thead><tbody>
+<tr><td class="pos">01</td><td class="clubname">Manchester United</td><td class="points">11</td></tr><tr><td class="pos">02</td><td class="clubname">Inter Milan</td><td class="points">8</td></tr><tr><td class="pos">03</td><td class="clubname">Paris Saint-Germain</td><td class="points">8</td></tr><tr><td class="pos">04</td><td class="clubname">Borussia Dortmund</td><td class="points">8</td></tr><tr><td class="pos">05</td><td class="clubname">Sporting SP</td><td class="points">4</td></tr><tr><td class="pos">06</td><td class="clubname">Galatasaray</td><td class="points">1</td></tr></tbody></table><p class="muted">Matchday 5 points as supplied. Other table statistics will be added when verified.</p></div></section>
+<section id="transfers" class="section"><div class="heading"><div><h2>Transfer Centre</h2><div class="sub">All the latest player movements and squad updates</div></div><span class="label">TRANSFER WINDOW</span></div><div class="card"><div id="transferList" class="empty">No transfers announced yet. Official signings will be published here.</div></div></section>
+<section id="players" class="section"><div class="heading"><div><h2>Player Hub</h2><div class="sub">Meet the players making the difference</div></div><span class="label">PLAYER DATABASE</span></div><div class="two"><div class="card"><h3 style="margin:0 0 12px">Top goalscorers</h3><table><thead><tr><th>Player</th><th>Club</th><th>Goals</th></tr></thead><tbody><tr><td class="playername">Bamsam</td><td>PSG</td><td class="points">3</td></tr><tr><td class="playername">Brown</td><td>Dortmund</td><td class="points">3</td></tr><tr><td class="playername">Sparko</td><td>Man United</td><td class="points">2</td></tr><tr><td class="playername">Lewy</td><td>Inter Milan</td><td class="points">2</td></tr><tr><td class="playername">Shaddy</td><td>Man United</td><td class="points">1</td></tr><tr><td class="playername">Deolu</td><td>Man United</td><td class="points">1</td></tr><tr><td class="playername">Big 4</td><td>Sporting SP</td><td class="points">1</td></tr><tr><td class="playername">Olise</td><td>Inter Milan</td><td class="points">1</td></tr><tr><td class="playername">Damzy</td><td>Inter Milan</td><td class="points">1</td></tr><tr><td class="playername">Frasty</td><td>Inter Milan</td><td class="points">1</td></tr></tbody></table></div><div class="card"><h3 style="margin:0 0 12px">Top assists</h3><table><thead><tr><th>Player</th><th>Club</th><th>Ast</th></tr></thead><tbody><tr><td class="playername">Adigun</td><td>Inter Milan</td><td class="points">3</td></tr><tr><td class="playername">Sparko</td><td>Man United</td><td class="points">2</td></tr><tr><td class="playername">Emmanuel</td><td>Man United</td><td class="points">2</td></tr><tr><td class="playername">Tofunmi</td><td>PSG</td><td class="points">2</td></tr><tr><td class="playername">JJ</td><td>PSG</td><td class="points">1</td></tr><tr><td class="playername">Ajayi</td><td>Man United</td><td class="points">1</td></tr><tr><td class="playername">Lewy</td><td>Inter Milan</td><td class="points">1</td></tr><tr><td class="playername">Bolu</td><td>Man United</td><td class="points">1</td></tr><tr><td class="playername">Fikayo</td><td>Inter Milan</td><td class="points">1</td></tr><tr><td class="playername">Estavao</td><td>Sporting SP</td><td class="points">1</td></tr></tbody></table></div></div><div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">Registered players</h3><div id="playerList" class="empty">Newly registered players will appear here.</div></div></section>
+<section id="news" class="section"><div class="heading"><div><h2>League News</h2><div class="sub">Announcements from around the competition</div></div><span class="label">AUSA UPDATES</span></div><div class="card" id="newsList"><div class="empty">No news published yet.</div></div></section>
+</main><footer><strong>AUSA LEAGUE</strong><p>Adeleke University • The home of campus football</p></footer>
+<div id="adminModal"><div class="adminbox"><div class="adminhead"><div><div class="eyebrow" style="color:#8b671d">AUSA LEAGUE CONTROL ROOM</div><h2>Admin Panel</h2></div><button class="close" onclick="closeAdmin()">CLOSE ✕</button></div><div id="loginView" class="login"><h3>Administrator sign in</h3><p class="muted">Sign in with your authorised league admin account.</p><div class="field" style="margin-top:14px"><label>Email</label><input id="email" type="email" autocomplete="username"></div><div class="field" style="margin-top:10px"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div><button class="action" style="width:100%;margin-top:14px" onclick="signIn()">SIGN IN</button><div id="loginMsg" class="msg"></div></div><div id="dashboard" style="display:none"><div class="adminnote">Admin access is restricted to the authorised league account. Complete the Supabase setup script before using publishing tools.</div><div class="tabs"><button class="tab active" onclick="showTab('transferForm',this)">Transfers</button><button class="tab" onclick="showTab('playerForm',this)">Players</button><button class="tab" onclick="showTab('fixtureForm',this)">Fixtures & Scores</button><button class="tab" onclick="showTab('newsForm',this)">News</button></div>
+<div id="transferForm" class="adminform"><h3>Publish a transfer</h3><div class="formgrid"><div class="field"><label>Player name</label><input id="trPlayer"></div><div class="field"><label>Transfer status</label><select id="trStatus"><option>Completed</option><option>Pending</option><option>Loan</option></select></div><div class="field"><label>From club</label><select id="trFrom"></select></div><div class="field"><label>To club</label><select id="trTo"></select></div><div class="field full"><label>Transfer note (optional)</label><input id="trNote" placeholder="e.g. Permanent signing"></div></div><button class="action" style="margin-top:14px" onclick="saveTransfer()">PUBLISH TRANSFER</button></div>
+<div id="playerForm" class="adminform" style="display:none"><h3>Register a player</h3><div class="formgrid"><div class="field"><label>Player name</label><input id="plName"></div><div class="field"><label>Club</label><select id="plClub"></select></div><div class="field"><label>Position (optional)</label><input id="plPosition" placeholder="e.g. Forward"></div><div class="field"><label>Jersey number (optional)</label><input id="plNumber" type="number"></div></div><button class="action" style="margin-top:14px" onclick="savePlayer()">REGISTER PLAYER</button></div>
+<div id="fixtureForm" class="adminform" style="display:none"><h3>Add fixture / publish score</h3><div class="formgrid"><div class="field"><label>Matchday</label><input id="fxRound" placeholder="e.g. Matchday 6"></div><div class="field"><label>Status</label><select id="fxStatus"><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select></div><div class="field"><label>Home club</label><select id="fxHome"></select></div><div class="field"><label>Away club</label><select id="fxAway"></select></div><div class="field"><label>Match date / time</label><input id="fxDate" placeholder="TBC or date/time"></div><div class="field"><label>Venue</label><input id="fxVenue" placeholder="TBC"></div><div class="field"><label>Home score (if completed)</label><input id="fxHomeScore" type="number" min="0"></div><div class="field"><label>Away score (if completed)</label><input id="fxAwayScore" type="number" min="0"></div></div><button class="action" style="margin-top:14px" onclick="saveFixture()">SAVE FIXTURE / RESULT</button></div>
+<div id="newsForm" class="adminform" style="display:none"><h3>Publish league news</h3><div class="formgrid"><div class="field full"><label>Headline</label><input id="nwTitle"></div><div class="field full"><label>Announcement</label><textarea id="nwBody" rows="4"></textarea></div></div><button class="action" style="margin-top:14px" onclick="saveNews()">PUBLISH NEWS</button></div><div id="adminMsg" class="msg"></div><button class="close" onclick="signOut()">SIGN OUT</button></div></div></div>
+<script>
+const SUPABASE_URL='https://djpbwczbwlykdikoeafg.supabase.co';
+const SUPABASE_KEY='sb_publishable_s3f8FK3ScYA01Xxpf5U83g_87_eQB5k';
+const ADMIN_UID='3e3b2526-ff8c-4777-b700-272353095ff6';
+const CLUBS=['Borussia Dortmund','Galatasaray','Inter Milan','Manchester United','Paris Saint-Germain','Sporting SP'];
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+function fillClubs(){['trFrom','trTo','plClub','fxHome','fxAway'].forEach(id=>$(id).innerHTML='<option value="">Select club</option>'+CLUBS.map(c=>'<option>'+c+'</option>').join(''))}fillClubs();
+function openAdmin(){$('adminModal').classList.add('show');checkSession()}function closeAdmin(){$('adminModal').classList.remove('show')}
+function showTab(id,btn){document.querySelectorAll('.adminform').forEach(x=>x.style.display='none');$(id).style.display='block';document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session){if(session.user.id!==ADMIN_UID){$('loginMsg').textContent='This account is not authorised.';await db.auth.signOut();return}showDashboard()}else{$('loginView').style.display='block';$('dashboard').style.display='none'}}
+function showDashboard(){$('loginView').style.display='none';$('dashboard').style.display='block'}
+async function signIn(){ $('loginMsg').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}if(data.user.id!==ADMIN_UID){await db.auth.signOut();$('loginMsg').textContent='This account is not authorised.';return}showDashboard()}
+async function signOut(){await db.auth.signOut();$('dashboard').style.display='none';$('loginView').style.display='block'}
+function adminMessage(t){$('adminMsg').textContent=t}
+async function insert(table,row){const {error}=await db.from(table).insert(row);if(error){adminMessage('Could not save: '+error.message);return false}adminMessage('Published successfully.');await loadPublic();return true}
+async function saveTransfer(){if(!$('trPlayer').value.trim()||!$('trFrom').value||!$('trTo').value){adminMessage('Enter the player and both clubs.');return}if($('trFrom').value===$('trTo').value){adminMessage('From and To clubs must be different.');return}await insert('league_public_transfers',{player_name:$('trPlayer').value.trim(),from_club:$('trFrom').value,to_club:$('trTo').value,status:$('trStatus').value,note:$('trNote').value.trim()})}
+async function savePlayer(){if(!$('plName').value.trim()||!$('plClub').value){adminMessage('Enter player name and club.');return}await insert('league_public_players',{player_name:$('plName').value.trim(),club:$('plClub').value,position:$('plPosition').value.trim()||null,jersey_number:$('plNumber').value?Number($('plNumber').value):null})}
+async function saveFixture(){if(!$('fxHome').value||!$('fxAway').value||$('fxHome').value===$('fxAway').value){adminMessage('Select two different clubs.');return}const status=$('fxStatus').value;let hs=$('fxHomeScore').value,as=$('fxAwayScore').value;if(status==='completed'&&(hs===''||as==='')){adminMessage('Enter both scores for a completed match.');return}await insert('league_public_fixtures',{matchday:$('fxRound').value.trim()||'Matchday TBC',home_club:$('fxHome').value,away_club:$('fxAway').value,match_date:$('fxDate').value.trim()||'TBC',venue:$('fxVenue').value.trim()||'TBC',status,home_score:status==='completed'?Number(hs):null,away_score:status==='completed'?Number(as):null})}
+async function saveNews(){if(!$('nwTitle').value.trim()||!$('nwBody').value.trim()){adminMessage('Add a headline and announcement.');return}await insert('league_public_news',{title:$('nwTitle').value.trim(),body:$('nwBody').value.trim()})}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadPublic(){
+ const [tr,pl,fx,nw]=await Promise.all([db.from('league_public_transfers').select('*').order('created_at',{ascending:false}),db.from('league_public_players').select('*').order('player_name'),db.from('league_public_fixtures').select('*').order('created_at',{ascending:false}),db.from('league_public_news').select('*').order('created_at',{ascending:false})]);
+ if(!tr.error&&tr.data.length)$('transferList').innerHTML=tr.data.map(x=>'<div class="transfer"><div><strong>'+safe(x.player_name)+'</strong><small>'+safe(x.from_club)+' → '+safe(x.to_club)+(x.note?' • '+safe(x.note):'')+'</small></div><span class="status '+(x.status==='Pending'?'pending':'')+'">'+safe(x.status)+'</span></div>').join('');
+ if(!pl.error&&pl.data.length)$('playerList').innerHTML='<table><thead><tr><th>Player</th><th>Club</th><th>Position</th><th>No.</th></tr></thead><tbody>'+pl.data.map(x=>'<tr><td class="playername">'+safe(x.player_name)+'</td><td>'+safe(x.club)+'</td><td>'+safe(x.position||'—')+'</td><td>'+safe(x.jersey_number??'—')+'</td></tr>').join('')+'</tbody></table>';
+ if(!fx.error&&fx.data.length){const upcoming=fx.data.filter(x=>x.status==='upcoming');const done=fx.data.filter(x=>x.status==='completed');if(upcoming.length){const x=upcoming[0];$('nextRound').textContent=safe(x.matchday);$('homeTeam').textContent=safe(x.home_club);$('awayTeam').textContent=safe(x.away_club);$('nextScore').textContent='TBC';$('nextDate').textContent='Date: '+safe(x.match_date);$('nextVenue').textContent='Venue: '+safe(x.venue)}$('fixtureList').innerHTML=upcoming.length?upcoming.map(x=>'<div class="transfer"><div><strong>'+safe(x.home_club)+' <span style="color:#8b98aa">vs</span> '+safe(x.away_club)+'</strong><small>'+safe(x.matchday)+' • '+safe(x.match_date)+' • '+safe(x.venue)+'</small></div><span class="status pending">UPCOMING</span></div>').join(''):'<div class="empty">No upcoming fixtures announced.</div>';if(done.length)$('resultsList').innerHTML=done.map(x=>'<div class="transfer"><div><strong>'+safe(x.home_club)+' '+x.home_score+' - '+x.away_score+' '+safe(x.away_club)+'</strong><small>'+safe(x.matchday)+' • '+safe(x.match_date)+'</small></div><span class="status">FULL TIME</span></div>').join('')}
+ if(!nw.error&&nw.data.length)$('newsList').innerHTML=nw.data.map(x=>'<div class="newsitem"><strong>'+safe(x.title)+'</strong><p>'+safe(x.body)+'</p></div>').join('');
+}
+loadPublic();db.auth.onAuthStateChange((_event,session)=>{if(session&&session.user.id===ADMIN_UID)showDashboard()});
+</script></body></html>
