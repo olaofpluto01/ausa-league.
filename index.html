@@ -1,249 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c35">
 <title>AUSA League | Official</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#101c35;--blue:#173c70;--gold:#e6b84b;--muted:#69758a}
 body{font-family:Arial,sans-serif;background:#f3f5f9;color:#14213d}
-header{background:#101c35;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#e6b84b}
+header{background:var(--navy);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
 nav{display:flex;gap:18px;flex-wrap:wrap}
-nav button{background:none;border:0;color:white;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(120deg,#101c35,#173c70);color:white;padding:55px 6%}
-.hero small{color:#e6b84b;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(32px,6vw,55px);margin:15px 0}
-.hero p{color:#d4deed;max-width:550px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:22px 6%}
-.stat,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 15px #1020400d}
-.stat strong{font-size:27px;color:#173c70;display:block;margin-bottom:5px}
-main{padding:10px 6% 45px}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 22px}
-.tabs button{border:1px solid #d8deea;background:white;padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:bold}
-.tabs button.active{background:#173c70;color:white}
-h2{margin-bottom:16px}
-.panel{margin-bottom:20px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f5}
-th{color:#69758a;font-size:12px;text-transform:uppercase}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{background:linear-gradient(120deg,#101c35,#173c70);color:white;padding:52px 6%}
+.hero small{color:var(--gold);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:15px 0;line-height:1.08}
+.hero p{color:#d4deed;max-width:590px;line-height:1.65}
+.wrap{max-width:1180px;margin:auto;padding:26px 6% 48px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
+.section-title h2{font-size:22px}
+.tag{background:#fff3d2;color:#755515;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:bold}
+.panel{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 15px #1020400d;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:360px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
 td{font-size:14px}
-.loading{color:#69758a;padding:18px 0}
-.notice{padding:14px;background:#fff6df;border-radius:8px;color:#755515;margin-bottom:15px}
-footer{background:#101c35;color:#bdc9dc;padding:25px 6%;text-align:center;font-size:13px}
-.hidden{display:none}
-@media(max-width:600px){.stats{grid-template-columns:1fr}.hero{padding:40px 6%}header{align-items:flex-start;flex-direction:column}}
+tbody tr:last-child td{border-bottom:0}
+.rank{font-weight:800;color:var(--blue)}
+.club,.player{font-weight:700}
+.points{font-weight:900;color:var(--blue)}
+.team{color:var(--muted);font-size:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5}
+footer{background:var(--navy);color:#bdc9dc;padding:25px 6%;text-align:center;font-size:13px}
+footer strong{color:white}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.hero{padding:40px 6%}header{align-items:flex-start;flex-direction:column}.wrap{padding-top:16px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">AUSA <span>LEAGUE</span></div>
- <nav>
-  <button onclick="showTab('home')">Home</button>
-  <button onclick="showTab('standings')">Standings</button>
-  <button onclick="showTab('fixtures')">Fixtures</button>
-  <button onclick="showTab('clubs')">Clubs</button>
- </nav>
+ <nav><a href="#standings">Standings</a><a href="#goals">Goalscorers</a><a href="#assists">Assists</a></nav>
 </header>
-
 <section class="hero">
  <small>ADELEKE UNIVERSITY FOOTBALL</small>
  <h1>THE HOME OF<br>CAMPUS FOOTBALL.</h1>
- <p>Follow the competition. Check match results, explore clubs and players, and keep up with everything happening in AUSA League.</p>
+ <p>Official AUSA League updates, club standings and player statistics. Follow the competition and celebrate the players making an impact.</p>
 </section>
-
-<section class="stats">
- <div class="stat"><strong id="teamCount">6</strong>Clubs</div>
- <div class="stat"><strong>10</strong>Matchdays</div>
- <div class="stat"><strong id="matchCount">30</strong>Total fixtures</div>
-</section>
-
-<main>
- <div class="tabs">
-  <button id="tab-home" class="active" onclick="showTab('home')">Overview</button>
-  <button id="tab-standings" onclick="showTab('standings')">League table</button>
-  <button id="tab-fixtures" onclick="showTab('fixtures')">Fixtures</button>
-  <button id="tab-clubs" onclick="showTab('clubs')">Clubs</button>
+<main class="wrap">
+ <section id="standings">
+  <div class="section-title"><h2>League standings</h2><span class="tag">MATCHDAY 5</span></div>
+  <div class="panel"><table>
+   <thead><tr><th>Pos</th><th>Club</th><th>Pts</th></tr></thead>
+   <tbody>
+    <tr><td class="rank">1</td><td class="club">Manchester United</td><td class="points">11</td></tr>
+    <tr><td class="rank">2</td><td class="club">Inter Milan</td><td class="points">8</td></tr>
+    <tr><td class="rank">3</td><td class="club">Paris Saint-Germain</td><td class="points">8</td></tr>
+    <tr><td class="rank">4</td><td class="club">Borussia Dortmund</td><td class="points">8</td></tr>
+    <tr><td class="rank">5</td><td class="club">Sporting SP</td><td class="points">4</td></tr>
+    <tr><td class="rank">6</td><td class="club">Galatasaray</td><td class="points">1</td></tr>
+   </tbody>
+  </table><p class="note">Standings reflect the Matchday 5 points supplied for this update.</p></div>
+ </section>
+ <div class="two-col">
+  <section id="goals">
+   <div class="section-title"><h2>Top goalscorers</h2></div>
+   <div class="panel"><table>
+    <thead><tr><th>Player</th><th>Club</th><th>Goals</th></tr></thead>
+    <tbody>
+     <tr><td class="player">Bamsam</td><td class="team">PSG</td><td class="points">3</td></tr>
+     <tr><td class="player">Brown</td><td class="team">Dortmund</td><td class="points">3</td></tr>
+     <tr><td class="player">Sparko</td><td class="team">Man United</td><td class="points">2</td></tr>
+     <tr><td class="player">Lewy</td><td class="team">Inter Milan</td><td class="points">2</td></tr>
+     <tr><td class="player">Shaddy</td><td class="team">Man United</td><td class="points">1</td></tr>
+     <tr><td class="player">Deolu</td><td class="team">Man United</td><td class="points">1</td></tr>
+     <tr><td class="player">Big 4</td><td class="team">Sporting SP</td><td class="points">1</td></tr>
+     <tr><td class="player">Olise</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
+     <tr><td class="player">Damzy</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
+     <tr><td class="player">Frasty</td><td class="team">Inter Milan</td><td class="points">1</td></tr>
+    </tbody>
+   </table></div>
+  </section>
+  <section id="assists">
+   <div class="section-title"><h2>Top assists</h2></div>
+   <div class="panel"><table>
+    <thead><tr><th>Pos</th><th>Club</th><th>Player</th><th>Ast</th></tr></thead>
+    <tbody>
+     <tr><td class="rank">1</td><td class="team">Inter Milan</td><td class="player">Adigun</td><td class="points">3</td></tr>
+     <tr><td class="rank">2</td><td class="team">Man United</td><td class="player">Sparko</td><td class="points">2</td></tr>
+     <tr><td class="rank">3</td><td class="team">Man United</td><td class="player">Emmanuel</td><td class="points">2</td></tr>
+     <tr><td class="rank">4</td><td class="team">Paris St' Germain</td><td class="player">Tofunmi</td><td class="points">2</td></tr>
+     <tr><td class="rank">5</td><td class="team">Paris St' Germain</td><td class="player">JJ</td><td class="points">1</td></tr>
+     <tr><td class="rank">6</td><td class="team">Man United</td><td class="player">Ajayi</td><td class="points">1</td></tr>
+     <tr><td class="rank">7</td><td class="team">Inter Milan</td><td class="player">Lewy</td><td class="points">1</td></tr>
+     <tr><td class="rank">8</td><td class="team">Man United</td><td class="player">Bolu</td><td class="points">1</td></tr>
+     <tr><td class="rank">9</td><td class="team">Inter Milan</td><td class="player">Fikayo</td><td class="points">1</td></tr>
+     <tr><td class="rank">10</td><td class="team">Sporting SP</td><td class="player">Estavao</td><td class="points">1</td></tr>
+    </tbody>
+   </table></div>
+  </section>
  </div>
-
- <section id="home">
-  <div class="panel">
-   <h2>Welcome to AUSA League</h2>
-   <p>All the action, results and updates from the Adeleke University football competition.</p>
-  </div>
-  <div class="panel">
-   <h2>Latest fixtures</h2>
-   <div id="homeFixtures" class="loading">Loading fixtures...</div>
-  </div>
-  <div class="panel">
-   <h2>League leaders</h2>
-   <div id="homeLeaders" class="loading">Loading standings...</div>
-  </div>
- </section>
-
- <section id="standings" class="hidden">
-  <div class="panel">
-   <h2>League standings</h2>
-   <div id="standingsData" class="loading">Loading league table...</div>
-  </div>
- </section>
-
- <section id="fixtures" class="hidden">
-  <div class="panel">
-   <h2>All fixtures</h2>
-   <div id="fixturesData" class="loading">Loading fixtures...</div>
-  </div>
- </section>
-
- <section id="clubs" class="hidden">
-  <div class="panel">
-   <h2>Participating clubs</h2>
-   <div id="clubsData" class="loading">Loading clubs...</div>
-  </div>
- </section>
 </main>
-
-<footer>
- <p><strong>AUSA LEAGUE</strong></p>
- <p>Adeleke University • Official League Website</p>
- <p style="margin-top:8px">Built for the love of campus football.</p>
-</footer>
-
-<script>
-const SUPABASE_URL = "https://djpbwczbwlykdikoeafg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_s3f8FK3ScYA01Xxpf5U83g_87_eQB5k";
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let teams = [];
-let fixtures = [];
-let standings = [];
-
-function showTab(tab){
- ["home","standings","fixtures","clubs"].forEach(name=>{
-  document.getElementById(name).classList.toggle("hidden",name!==tab);
-  const button=document.getElementById("tab-"+name);
-  if(button) button.classList.toggle("active",name===tab);
- });
-}
-
-function value(obj,keys,fallback="—"){
- for(const key of keys){
-  if(obj && obj[key]!==undefined && obj[key]!==null) return obj[key];
- }
- return fallback;
-}
-
-function teamName(id){
- const team=teams.find(t=>String(t.id)===String(id));
- return team ? value(team,["name","team_name","club_name"]) : "TBC";
-}
-
-function makeTable(rows,headers){
- if(!rows.length) return '<p class="loading">No records available yet.</p>';
- return '<table><thead><tr>'+headers.map(h=>'<th>'+h.label+'</th>').join('')+'</tr></thead><tbody>'+
- rows.map(row=>'<tr>'+headers.map(h=>'<td>'+h.get(row)+'</td>').join('')+'</tr>').join('')+
- '</tbody></table>';
-}
-
-function renderClubs(){
- document.getElementById("clubsData").innerHTML=makeTable(teams.map(t=>({
- name:value(t,["name","team_name","club_name"]),
- short:value(t,["short_name","abbreviation"],"")
- })),[
- {label:"Club",get:r=>r.name},
- {label:"Short name",get:r=>r.short}
- ]);
- document.getElementById("teamCount").textContent=teams.length;
-}
-
-function renderFixtures(){
- const rows=fixtures.map(f=>{
-  const homeId=value(f,["home_team_id","home_id"],null);
-  const awayId=value(f,["away_team_id","away_id"],null);
-  return {
-   day:value(f,["matchday","match_day","round"],"—"),
-   home:homeId ? teamName(homeId) : value(f,["home_team","home_name"],"TBC"),
-   away:awayId ? teamName(awayId) : value(f,["away_team","away_name"],"TBC"),
-   score: (f.home_score!==null && f.home_score!==undefined &&
-           f.away_score!==null && f.away_score!==undefined)
-           ? f.home_score+" - "+f.away_score : "vs",
-   status:value(f,["status"],"Scheduled")
-  };
- });
- const headers=[
-  {label:"Matchday",get:r=>r.day},
-  {label:"Home",get:r=>r.home},
-  {label:"Score",get:r=>"<strong>"+r.score+"</strong>"},
-  {label:"Away",get:r=>r.away},
-  {label:"Status",get:r=>r.status}
- ];
- const html=makeTable(rows,headers);
- document.getElementById("fixturesData").innerHTML=html;
- document.getElementById("homeFixtures").innerHTML=makeTable(rows.slice(0,5),headers.slice(0,4));
- document.getElementById("matchCount").textContent=fixtures.length;
-}
-
-function renderStandings(){
- const rows=standings.map((s,i)=>({
- position:value(s,["position","rank"],i+1),
- name:value(s,["team_name","name","club_name"],"Club"),
- played:value(s,["played","matches_played"],0),
- won:value(s,["won","wins"],0),
- drawn:value(s,["drawn","draws"],0),
- lost:value(s,["lost","losses"],0),
- gd:value(s,["goal_difference","gd"],0),
- points:value(s,["points"],0)
- }));
- const headers=[
-  {label:"#",get:r=>r.position},
-  {label:"Club",get:r=>"<strong>"+r.name+"</strong>"},
-  {label:"P",get:r=>r.played},
-  {label:"W",get:r=>r.won},
-  {label:"D",get:r=>r.drawn},
-  {label:"L",get:r=>r.lost},
-  {label:"GD",get:r=>r.gd},
-  {label:"Pts",get:r=>"<strong>"+r.points+"</strong>"}
- ];
- document.getElementById("standingsData").innerHTML=makeTable(rows,headers);
- document.getElementById("homeLeaders").innerHTML=makeTable(rows.slice(0,3),[
-  headers[0],headers[1],headers[7]
- ]);
-}
-
-async function loadLeague(){
- try{
-  const results=await Promise.all([
-   db.from("teams").select("*"),
-   db.from("fixtures").select("*").order("matchday",{ascending:true}),
-   db.from("league_standings").select("*")
-  ]);
-
-  for(let i=0;i<results.length;i++){
-   if(results[i].error) throw results[i].error;
-  }
-
-  teams=results[0].data||[];
-  fixtures=results[1].data||[];
-  standings=results[2].data||[];
-
-  renderClubs();
-  renderFixtures();
-  renderStandings();
-
- }catch(error){
-  console.error("AUSA League loading error:",error);
-  document.querySelectorAll(".loading").forEach(el=>{
-   el.innerHTML='<div class="notice">Could not load league data. Check your Supabase table permissions and column names.</div>';
-  });
- }
-}
-
-loadLeague();
-</script>
+<footer><p><strong>AUSA LEAGUE</strong></p><p>Adeleke University • Official League Website</p><p style="margin-top:8px">Built for the love of campus football.</p></footer>
 </body>
 </html>
-
